@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayo Kenal Huruf Hijaiyah – Media Interaktif PAI Kelas 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Scheherazade+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brown:#6B4226; --brown2:#8B5E3C; --cream:#FFF7E6; --sand:#F3E3C3;
+  --blue:#2F80C9; --blue-d:#1F5F9E; --blue2:#DCEEFB;
+  --yellow:#FFC93C; --yellow2:#FFF0B8; --ink:#3B2314;
+  --r:22px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'Baloo 2','Trebuchet MS',system-ui,sans-serif;font-size:18px;line-height:1.45;min-height:100vh}
+.ar{font-family:'Scheherazade New','Amiri','Noto Naskh Arabic',serif;direction:rtl;unicode-bidi:isolate;font-weight:700;line-height:1.2}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--brown);color:#fff;padding:8px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;white-space:nowrap}
+.brand svg{width:34px;height:38px}
+.brand span{font-size:17px}
+.steps{display:flex;gap:6px;margin-left:auto;overflow-x:auto;scrollbar-width:none;padding:2px}
+.steps::-webkit-scrollbar{display:none}
+.steps button{background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:4px 12px;font-weight:700;font-size:15px;white-space:nowrap;min-height:38px;transition:.2s}
+.steps button .n{display:none}
+.steps button.on{background:var(--yellow);color:var(--brown)}
+.steps button.done:not(.on){background:var(--blue)}
+.snd{background:rgba(255,255,255,.14);color:#fff;border-radius:50%;width:40px;height:40px;flex:none;font-size:20px}
+
+main{max-width:980px;margin:0 auto;padding:18px 14px 90px}
+.scene{display:none}
+.scene.active{display:block;animation:slideIn .45s ease both}
+@keyframes slideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1,h2,h3{margin:0 0 8px;line-height:1.15;color:var(--brown)}
+h1{font-size:clamp(30px,6vw,46px);font-weight:800}
+h2{font-size:clamp(26px,4.5vw,34px);font-weight:800}
+h3{font-size:22px;font-weight:700}
+p{margin:0 0 10px}
+.card{background:#fff;border:3px solid var(--sand);border-radius:var(--r);padding:18px;box-shadow:0 5px 0 var(--sand)}
+.btn{background:var(--blue);color:#fff;font-weight:800;border-radius:999px;padding:10px 26px;box-shadow:0 5px 0 var(--blue-d);transition:transform .1s,box-shadow .1s;min-height:48px}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--blue-d)}
+.btn.y{background:var(--yellow);color:var(--brown);box-shadow:0 5px 0 #d9a31c}
+.btn.y:active{box-shadow:0 1px 0 #d9a31c}
+.btn.g{background:var(--sand);color:var(--brown);box-shadow:0 5px 0 #d8c298}
+.btn.g:active{box-shadow:0 1px 0 #d8c298}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.center{text-align:center;justify-content:center}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+
+/* ---------- owl bubble ---------- */
+.guide{display:flex;gap:12px;align-items:flex-end;margin:6px 0 14px}
+.guide svg{width:72px;height:80px;flex:none;animation:bob 3s ease-in-out infinite}
+.bubble{position:relative;background:var(--yellow2);border:3px solid var(--yellow);border-radius:20px;padding:10px 16px;font-weight:600;flex:1}
+.bubble:before{content:"";position:absolute;left:-14px;bottom:18px;border:9px solid transparent;border-right:12px solid var(--yellow)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* ---------- cover ---------- */
+.hero{background:var(--blue2);border-radius:28px;border:3px solid #b9d9f3;overflow:hidden;position:relative}
+.hero svg.scene-art{display:block;width:100%;height:auto}
+.hero .ttl{position:absolute;left:0;right:0;top:12px;text-align:center;padding:0 12px}
+.hero .ttl small{display:inline-block;background:var(--brown);color:#fff;font-weight:700;padding:2px 14px;border-radius:999px;font-size:15px}
+.hero .ttl h1{margin-top:6px;text-shadow:0 2px 0 #fff}
+.sun-rays{transform-origin:70px 70px;animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cloud{animation:drift 14s ease-in-out infinite alternate}
+.cloud.c2{animation-duration:19s}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(20px)}}
+.ident{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.ident .field{display:flex;flex-direction:column;gap:3px}
+.ident label{font-weight:700;color:var(--brown2);font-size:15px}
+.ident input{font-family:inherit;font-size:18px;padding:10px 14px;border-radius:14px;border:3px solid var(--sand);background:var(--cream);color:var(--ink);min-width:0}
+.ident .full{grid-column:1/-1}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.tag{background:var(--yellow2);border:2px solid var(--yellow);border-radius:999px;padding:1px 14px;font-weight:700;font-size:16px;color:var(--brown)}
+.tag.b{background:var(--blue2);border-color:#9ccaee;color:var(--blue-d)}
+
+/* ---------- tujuan ---------- */
+.goals{display:grid;gap:12px;margin:14px 0}
+.goal{display:flex;gap:14px;align-items:center;background:#fff;border:3px solid var(--sand);border-radius:var(--r);padding:12px 16px;font-weight:600}
+.goal .ic{font-size:34px;width:56px;height:56px;border-radius:50%;background:var(--yellow2);display:grid;place-items:center;flex:none}
+.goal:nth-child(even) .ic{background:var(--blue2)}
+
+/* ---------- letters ---------- */
+.lgrid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;direction:rtl}
+.letter{width:68px;height:76px;border-radius:18px;background:var(--yellow2);border:3px solid var(--yellow);font-size:46px;color:var(--brown);display:grid;place-items:center;box-shadow:0 4px 0 #e2b02c;transition:transform .12s;padding:0}
+.letter .ar{margin-top:-4px}
+.letter.dot{background:var(--blue2);border-color:#8fc3ec;box-shadow:0 4px 0 #78b0dd;color:var(--blue-d)}
+.letter:active{transform:translateY(3px)}
+.letter.pop{animation:pop .45s}
+@keyframes pop{30%{transform:scale(1.25) rotate(-6deg)}60%{transform:scale(.95) rotate(4deg)}}
+.hint{min-height:50px;text-align:center;background:var(--brown);color:#fff;border-radius:16px;padding:8px 14px;font-weight:600;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.hint .ar{font-size:36px;color:var(--yellow)}
+.group{border-radius:var(--r);padding:12px 12px 16px;margin-bottom:12px;border:3px dashed var(--sand);background:#fff}
+.group h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.group .badge{font-size:15px;background:var(--brown);color:#fff;border-radius:999px;padding:0 12px}
+.dotted-row{display:flex;gap:6px;align-items:center;justify-content:center;font-size:13px;color:var(--brown2);font-weight:700;margin:2px 0 4px}
+.sub{font-weight:700;color:var(--brown2);margin:8px 0 4px;font-size:17px}
+.dots-pill{display:inline-flex;gap:3px;vertical-align:middle;margin:0 3px}
+.dots-pill i{width:11px;height:11px;border-radius:50%;background:var(--blue);display:block}
+.dots-pill.y i{background:var(--brown)}
+.dotsdots{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.dotsdots button{width:14px;height:14px;border-radius:50%;background:var(--sand);padding:0}
+.dotsdots button.on{background:var(--blue);transform:scale(1.4)}
+
+/* ---------- games ---------- */
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:10px}
+.gcard{text-align:left;background:#fff;border:3px solid var(--sand);border-radius:var(--r);padding:16px;box-shadow:0 5px 0 var(--sand);transition:transform .12s;display:flex;flex-direction:column;gap:4px}
+.gcard:hover{transform:translateY(-3px)}
+.gcard .big{font-size:42px}
+.gcard b{font-size:21px;color:var(--brown)}
+.gcard .st{font-size:22px;letter-spacing:2px;min-height:30px}
+.stage{background:#fff;border:3px solid var(--sand);border-radius:28px;padding:16px;text-align:center}
+.pbar{height:14px;border-radius:99px;background:var(--sand);overflow:hidden;margin:6px 0 12px}
+.pbar>i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .4s}
+.bigletter{width:160px;height:170px;margin:6px auto 12px;background:var(--yellow2);border:4px solid var(--yellow);border-radius:34px;display:grid;place-items:center;font-size:110px;color:var(--brown);box-shadow:0 7px 0 #e2b02c;animation:bob 3s ease-in-out infinite}
+.bigletter .ar{margin-top:-8px}
+.bigletter.shake,.q-opt.shake{animation:shake .45s}
+.bigletter.hop{animation:hop .7s forwards}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@keyframes hop{40%{transform:translateY(-40px) scale(1.1)}100%{transform:translateY(30px) scale(.4);opacity:0}}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:6px}
+.opt{background:var(--blue2);border:3px solid #9ccaee;color:var(--blue-d);font-weight:800;border-radius:20px;padding:12px 8px;font-size:20px;box-shadow:0 5px 0 #86b8e0;transition:transform .1s;min-height:64px}
+.opt small{display:block;font-size:22px;letter-spacing:3px;line-height:1.1}
+.opt:active{transform:translateY(3px)}
+.opt.pulse{animation:pulse .8s infinite}
+@keyframes pulse{50%{transform:scale(1.06);background:var(--yellow2);border-color:var(--yellow)}}
+.fb{min-height:64px;margin-top:12px}
+.fb .msg{display:flex;gap:10px;align-items:center;justify-content:center;border-radius:18px;padding:8px 14px;font-weight:700;animation:slideIn .3s both;text-align:left}
+.fb .msg.ok{background:var(--blue);color:#fff}
+.fb .msg.no{background:var(--yellow2);border:3px solid var(--yellow);color:var(--brown)}
+.fb .msg svg{width:42px;height:46px;flex:none}
+.why{margin-top:8px;background:var(--cream);border-radius:14px;padding:8px 12px;font-size:17px;text-align:left}
+.stars-big{font-size:54px;letter-spacing:6px;animation:pop .8s}
+
+/* ---------- quiz ---------- */
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.qpart{background:var(--brown);color:#fff;border-radius:999px;padding:1px 16px;font-weight:700}
+.qscore{background:var(--yellow2);border:2px solid var(--yellow);border-radius:999px;padding:1px 14px;font-weight:800;color:var(--brown)}
+.qtext{font-size:clamp(20px,3.6vw,26px);font-weight:700;margin:6px 0 4px;color:var(--brown);text-align:center}
+.qtext .ar{font-size:1.5em;color:var(--blue-d)}
+.qopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px}
+.q-opt{background:#fff;border:3px solid #9ccaee;border-radius:20px;padding:12px;font-weight:700;font-size:20px;color:var(--ink);box-shadow:0 5px 0 #b9d9f3;min-height:62px;transition:transform .1s;text-align:center}
+.q-opt .ar{font-size:50px;color:var(--brown);line-height:1.1;display:block}
+.q-opt:hover{background:var(--blue2)}
+.q-opt:active{transform:translateY(3px)}
+.q-opt.right{background:var(--blue);border-color:var(--blue-d);color:#fff;box-shadow:0 5px 0 var(--blue-d)}
+.q-opt.right .ar{color:#fff}
+.q-opt.wrong{background:var(--sand);border-color:var(--brown2);color:var(--brown2);opacity:.75}
+.q-opt[disabled]{pointer-events:none}
+.fillbox{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.fillbox input,.essay{font-family:inherit;font-size:22px;padding:10px 14px;border-radius:16px;border:3px solid var(--blue);background:#fff;color:var(--ink);text-align:center;min-width:0}
+.fillbox input{width:min(260px,100%)}
+.essay{width:100%;text-align:left;font-size:19px;min-height:120px;resize:vertical}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.chip{background:var(--yellow2);border:3px solid var(--yellow);border-radius:999px;padding:2px 18px;font-weight:700;color:var(--brown);min-height:44px}
+.keypad{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;direction:rtl;margin:8px 0}
+.keypad button{width:46px;height:48px;border-radius:12px;background:var(--blue2);border:2px solid #9ccaee;font-size:30px;color:var(--blue-d);padding:0}
+.keypad button .ar{margin-top:-4px}
+.keypad .bs{width:auto;padding:0 12px;font-size:16px;direction:ltr;font-weight:700}
+.modelans{background:var(--yellow2);border:3px solid var(--yellow);border-radius:16px;padding:10px 14px;text-align:left;margin-top:10px}
+.modelans b{color:var(--brown)}
+.note{font-size:15px;color:var(--brown2);text-align:center;margin-top:8px}
+
+/* ---------- result ---------- */
+.score-ring{width:170px;height:170px;border-radius:50%;margin:0 auto;display:grid;place-items:center;font-weight:800;color:var(--brown);position:relative;background:conic-gradient(var(--blue) calc(var(--p)*1%),var(--sand) 0)}
+.score-ring:before{content:"";position:absolute;inset:14px;background:#fff;border-radius:50%}
+.score-ring span{position:relative;font-size:52px;line-height:1}
+.score-ring small{position:relative;display:block;font-size:15px;text-align:center}
+.parts{display:grid;gap:8px;margin:14px 0}
+.parts .pr{display:grid;grid-template-columns:130px 1fr 70px;gap:10px;align-items:center;font-weight:700}
+.parts .pbar{margin:0}
+.emo{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.emo button{background:#fff;border:4px solid var(--sand);border-radius:24px;padding:8px 14px;font-weight:700;font-size:16px;min-width:110px;transition:.15s}
+.emo button span{display:block;font-size:46px;line-height:1.1}
+.emo button.on{border-color:var(--blue);background:var(--blue2);transform:scale(1.07)}
+.checks{display:grid;gap:8px;margin:10px 0}
+.checks label{display:flex;gap:12px;align-items:center;background:var(--cream);border:3px solid var(--sand);border-radius:16px;padding:8px 12px;font-weight:600;cursor:pointer}
+.checks input{width:28px;height:28px;accent-color:var(--blue);flex:none}
+.reflect-text{width:100%;font-family:inherit;font-size:18px;padding:10px 14px;border-radius:16px;border:3px solid var(--sand);min-height:80px}
+details.teacher{margin-top:22px;background:#fff;border:3px dashed var(--sand);border-radius:var(--r);padding:10px 16px}
+details.teacher summary{font-weight:800;color:var(--brown);cursor:pointer}
+details.teacher table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 14px}
+details.teacher th,details.teacher td{border:1px solid var(--sand);padding:4px 8px;text-align:left;vertical-align:top}
+details.teacher th{background:var(--cream)}
+details.teacher .ar{font-size:24px}
+
+/* ---------- confetti ---------- */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+#fx i{position:absolute;font-style:normal;font-size:26px;animation:fly .95s ease-out forwards}
+@keyframes fly{from{transform:translate(0,0) scale(.4);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(var(--rot));opacity:0}}
+
+@media (max-width:560px){
+  body{font-size:17px}
+  .brand span{display:none}
+  .ident{grid-template-columns:1fr}
+  .hero .ttl{position:static;padding:12px 12px 0}
+  .parts .pr{grid-template-columns:90px 1fr 56px;font-size:15px}
+  .letter{width:58px;height:66px;font-size:40px}
+  .guide svg{width:56px;height:62px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- Ikon burung hantu "Si Hija" (maskot) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="owl" viewBox="0 0 100 112">
+    <ellipse cx="50" cy="106" rx="24" ry="4" fill="#000" opacity=".08"/>
+    <ellipse cx="17" cy="70" rx="10" ry="24" fill="#6B4226" transform="rotate(14 17 70)"/>
+    <ellipse cx="83" cy="70" rx="10" ry="24" fill="#6B4226" transform="rotate(-14 83 70)"/>
+    <ellipse cx="50" cy="66" rx="35" ry="40" fill="#8B5E3C"/>
+    <ellipse cx="50" cy="76" rx="22" ry="27" fill="#FFE8A3"/>
+    <path d="M38 70q4 5 8 0M50 70q4 5 8 0M44 82q4 5 8 0M32 82q4 5 8 0M56 82q4 5 8 0" stroke="#E2B02C" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <circle cx="35" cy="48" r="14" fill="#fff" stroke="#2F80C9" stroke-width="3.5"/>
+    <circle cx="65" cy="48" r="14" fill="#fff" stroke="#2F80C9" stroke-width="3.5"/>
+    <circle cx="37" cy="49" r="6.5" fill="#3B2314"/><circle cx="63" cy="49" r="6.5" fill="#3B2314"/>
+    <circle cx="39" cy="46.5" r="2.2" fill="#fff"/><circle cx="65" cy="46.5" r="2.2" fill="#fff"/>
+    <path d="M50 54l-6 8h12z" fill="#FFC93C"/>
+    <path d="M28 24q22-20 44 0l-3 8q-19-9-38 0z" fill="#2F80C9"/>
+    <rect x="31" y="26" width="38" height="5" rx="2.5" fill="#FFC93C" transform="rotate(0)"/>
+    <ellipse cx="40" cy="106" rx="9" ry="4" fill="#FFC93C"/><ellipse cx="60" cy="106" rx="9" ry="4" fill="#FFC93C"/>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="brand"><svg><use href="#owl"/></svg><span>Ayo Belajar Hijaiyah</span></div>
+  <nav class="steps" id="steps" aria-label="Bagian media"></nav>
+  <button class="snd" id="snd" aria-label="Suara" title="Suara nyala/mati">🔔</button>
+</header>
+<div id="fx"></div>
+
+<main>
+
+<!-- ============ 1. PEMBUKA & IDENTITAS ============ -->
+<section class="scene active" id="s1">
+  <div class="hero">
+    <svg class="scene-art" viewBox="0 0 800 420" role="img" aria-label="Ilustrasi masjid, buku hijaiyah, dan burung hantu">
+      <rect width="800" height="420" fill="#DCEEFB"/>
+      <g transform="translate(90 20)"><g class="sun-rays" stroke="#FFC93C" stroke-width="8" stroke-linecap="round">
+        <path d="M70 6v-18M70 134v18M6 70h-18M134 70h18M25 25l-13-13M115 115l13 13M25 115l-13 13M115 25l13-13"/></g>
+        <circle cx="70" cy="70" r="42" fill="#FFC93C"/></g>
+      <g class="cloud" fill="#fff"><ellipse cx="560" cy="110" rx="60" ry="22"/><ellipse cx="600" cy="96" rx="40" ry="24"/><ellipse cx="520" cy="102" rx="34" ry="18"/></g>
+      <g class="cloud c2" fill="#fff" opacity=".9"><ellipse cx="330" cy="180" rx="46" ry="16"/><ellipse cx="362" cy="170" rx="28" ry="17"/></g>
+      <path d="M0 330q200-60 400-20t400-30V420H0z" fill="#8B5E3C"/>
+      <path d="M0 360q220-40 420-10t380-20V420H0z" fill="#6B4226"/>
+      <!-- masjid -->
+      <g transform="translate(300 150)">
+        <rect x="-70" y="0" width="14" height="150" fill="#FFF7E6"/><path d="M-72 0l9-30 9 30z" fill="#2F80C9"/>
+        <rect x="190" y="0" width="14" height="150" fill="#FFF7E6" transform="translate(-14 0)"/><path d="M172 0l9-30 9 30z" fill="#2F80C9"/>
+        <rect x="-40" y="62" width="200" height="88" fill="#FFF7E6"/>
+        <path d="M-10 62a70 70 0 0 1 140 0z" fill="#2F80C9"/>
+        <path d="M60 -22v-14M52 -30h16" stroke="#FFC93C" stroke-width="5" stroke-linecap="round"/>
+        <path d="M45 150v-38a15 15 0 0 1 30 0v38z" fill="#6B4226"/>
+        <rect x="-26" y="86" width="22" height="30" rx="11" fill="#FFC93C"/><rect x="116" y="86" width="22" height="30" rx="11" fill="#FFC93C"/>
+      </g>
+      <!-- buku -->
+      <g transform="translate(470 262)">
+        <path d="M0 40q70-24 140 0v50q-70-24-140 0z" fill="#fff" stroke="#6B4226" stroke-width="5"/>
+        <path d="M140 40q70-24 140 0v50q-70-24-140 0z" fill="#fff" stroke="#6B4226" stroke-width="5"/>
+        <text x="70" y="82" text-anchor="middle" class="ar" font-size="46" fill="#2F80C9">ب ت ث</text>
+        <text x="210" y="82" text-anchor="middle" class="ar" font-size="46" fill="#6B4226">ا ح د</text>
+      </g>
+      <use href="#owl" x="610" y="150" width="160" height="178"/>
+      <!-- bintang -->
+      <g fill="#FFC93C"><path d="M420 90l6 14 15 1-11 10 4 15-14-8-14 8 4-15-11-10 15-1z"/><path d="M700 60l4 9 10 1-7 7 3 10-10-6-10 6 3-10-7-7 10-1z"/></g>
+    </svg>
+    <div class="ttl"><small>Pendidikan Agama Islam · Kelas I · Fase A</small><h1>Ayo Kenal Huruf Hijaiyah!</h1></div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="guide" style="margin-top:0"><svg><use href="#owl"/></svg>
+      <div class="bubble">Assalamu’alaikum, teman-teman! Aku <b>Si Hija</b> si burung hantu. Yuk, kita belajar mengelompokkan huruf hijaiyah bersama-sama!</div></div>
+    <h3>📝 Kenalan dulu, yuk!</h3>
+    <div class="ident">
+      <div class="field full"><label for="iName">Nama kamu</label><input id="iName" maxlength="30" placeholder="Tulis namamu di sini" autocomplete="off"></div>
+      <div class="field"><label for="iSchool">Nama sekolah</label><input id="iSchool" maxlength="40" placeholder="(boleh dikosongkan)" autocomplete="off"></div>
+      <div class="field"><label for="iTeacher">Nama guru</label><input id="iTeacher" maxlength="40" placeholder="(boleh dikosongkan)" autocomplete="off"></div>
+    </div>
+    <div class="tags" style="margin-top:14px"><span class="tag">📚 Mapel: Pendidikan Agama Islam</span><span class="tag b">🎒 Kelas I · Fase A</span><span class="tag">🔤 Materi: Huruf Hijaiyah</span></div>
+    <div class="nav" style="justify-content:flex-end"><button class="btn y" data-go="2">Mulai Belajar ➜</button></div>
+  </div>
+</section>
+
+<!-- ============ 2. TUJUAN ============ -->
+<section class="scene" id="s2">
+  <h2>🎯 Hari ini kita akan…</h2>
+  <div class="guide"><svg><use href="#owl"/></svg><div class="bubble" id="goalSay">Setelah belajar, kamu akan jadi anak yang hebat!</div></div>
+  <div class="card" style="background:var(--yellow2);border-color:var(--yellow);box-shadow:0 5px 0 #e2b02c">
+    <h3>Tujuan Pembelajaran</h3>
+    <p style="font-size:21px;font-weight:700;margin:0">Murid dapat <b style="color:var(--blue-d)">mengklasifikasikan huruf hijaiyah</b> (mengelompokkan huruf hijaiyah).</p>
+  </div>
+  <div class="goals">
+    <div class="goal"><span class="ic">🔤</span><span>Aku bisa membedakan huruf yang <b>bertitik</b> dan <b>tidak bertitik</b>.</span></div>
+    <div class="goal"><span class="ic">🔢</span><span>Aku bisa menyebut <b>jumlah titik</b> dan letaknya, di <b>atas</b> atau di <b>bawah</b>.</span></div>
+    <div class="goal"><span class="ic">🔗</span><span>Aku bisa mengenal huruf yang <b>bisa disambung</b> dan yang <b>tidak bisa disambung</b>.</span></div>
+  </div>
+  <div class="nav"><button class="btn g" data-go="1">⬅ Kembali</button><button class="btn y" data-go="3">Ayo Belajar ➜</button></div>
+</section>
+
+<!-- ============ 3. MATERI ============ -->
+<section class="scene" id="s3">
+  <h2>📖 Ayo Kenali Hurufnya</h2>
+  <div class="guide"><svg><use href="#owl"/></svg><div class="bubble" id="mSay"></div></div>
+  <div id="mBody"></div>
+  <div class="hint" id="mHint">👆 Sentuh sebuah huruf untuk mengetahui namanya!</div>
+  <div class="dotsdots" id="mDots"></div>
+  <div class="nav"><button class="btn g" id="mPrev">⬅ Sebelumnya</button><button class="btn y" id="mNext">Lanjut ➜</button></div>
+</section>
+
+<!-- ============ 4. AKTIVITAS ============ -->
+<section class="scene" id="s4">
+  <div id="hubView">
+    <h2>🎮 Ayo Bermain!</h2>
+    <div class="guide"><svg><use href="#owl"/></svg><div class="bubble">Pilih permainan di bawah ini. Kumpulkan bintang sebanyak-banyaknya, ya! ⭐</div></div>
+    <div class="hub" id="hub"></div>
+    <div class="nav"><button class="btn g" data-go="3">⬅ Materi</button><button class="btn y" data-go="5">Ke Kuis ➜</button></div>
+  </div>
+  <div id="gameView" hidden></div>
+</section>
+
+<!-- ============ 5. KUIS ============ -->
+<section class="scene" id="s5"><div id="quizRoot"></div></section>
+
+<!-- ============ 6. UMPAN BALIK & REFLEKSI ============ -->
+<section class="scene" id="s6"><div id="resultRoot"></div></section>
+
+</main>
+
+<script>
+(function(){
+'use strict';
+
+/* =================== DATA HURUF =================== */
+// [huruf, nama, jumlah titik, letak titik, bisa disambung ke huruf sesudahnya]
+const RAW=[
+['ا','Alif',0,'',0],['ب','Ba',1,'bawah',1],['ت','Ta',2,'atas',1],['ث','Tsa',3,'atas',1],
+['ج','Jim',1,'bawah',1],['ح','Ha',0,'',1],['خ','Kha',1,'atas',1],['د','Dal',0,'',0],
+['ذ','Dzal',1,'atas',0],['ر','Ra',0,'',0],['ز','Zai',1,'atas',0],['س','Sin',0,'',1],
+['ش','Syin',3,'atas',1],['ص','Shad',0,'',1],['ض','Dhad',1,'atas',1],['ط','Tha',0,'',1],
+['ظ','Zha',1,'atas',1],['ع',"'Ain",0,'',1],['غ','Ghain',1,'atas',1],['ف','Fa',1,'atas',1],
+['ق','Qaf',2,'atas',1],['ك','Kaf',0,'',1],['ل','Lam',0,'',1],['م','Mim',0,'',1],
+['ن','Nun',1,'atas',1],['و','Wau',0,'',0],['ه','Ha',0,'',1],['ي','Ya',2,'bawah',1]
+];
+const L=RAW.map(r=>({ch:r[0],name:r[1],dots:r[2],pos:r[3],join:!!r[4]}));
+const BYCH={};L.forEach(l=>BYCH[l.ch]=l);
+const SAFE=L.filter(l=>l.ch!=='ك'); // dipakai pada permainan (huruf yang mudah dibedakan)
+const NUM=['','satu','dua','tiga'];
+const desc=l=>l.dots?`${NUM[l.dots]} titik di ${l.pos}`:'tanpa titik';
+
+/* =================== UTIL =================== */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=s=>esc(s).replace(/[؀-ۿ]+/g,m=>`<span class="ar">${m}</span>`);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>shuffle(a).slice(0,n);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const owl=()=>'<svg><use href="#owl"/></svg>';
+
+const S={name:'',school:'',teacher:'',sound:true,cur:1,card:0,games:{},qi:-1,res:[],emo:'',checks:[false,false,false],fav:'',more:''};
+const nm=()=>S.name?`, ${S.name}`:'';
+
+/* =================== SUARA & EFEK =================== */
+let AC=null;
+function tone(ok){
+  if(!S.sound)return;
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    const notes=ok?[660,880,1100]:[330,294];
+    notes.forEach((f,i)=>{
+      const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.12;
+      o.type='sine';o.frequency.value=f;
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.14,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.2);
+      o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.22);
+    });
+  }catch(e){}
+}
+function burst(el){
+  const fx=$('#fx');if(!fx)return;
+  const r=(el||document.body).getBoundingClientRect();
+  const cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(let i=0;i<12;i++){
+    const s=document.createElement('i');
+    s.textContent=rnd(['⭐','✨','🌟','⭐']);
+    s.style.left=cx+'px';s.style.top=cy+'px';
+    const a=Math.random()*Math.PI*2,d=70+Math.random()*90;
+    s.style.setProperty('--dx',Math.cos(a)*d+'px');
+    s.style.setProperty('--dy',Math.sin(a)*d-30+'px');
+    s.style.setProperty('--rot',(Math.random()*360-180)+'deg');
+    fx.appendChild(s);setTimeout(()=>s.remove(),1000);
+  }
+}
+$('#snd').onclick=()=>{S.sound=!S.sound;$('#snd').textContent=S.sound?'🔔':'🔕'};
+
+/* =================== UMPAN BALIK =================== */
+const PUJI=[
+  n=>`Masya Allah, hebat sekali${n}! 🌟`,
+  n=>`Benar sekali${n}! Kamu pintar! 👏`,
+  n=>`Luar biasa${n}! Satu bintang untukmu ⭐`,
+  n=>`Yeay, jawabanmu tepat${n}! 🎉`,
+  n=>`Alhamdulillah, kamu benar${n}! Terus semangat!`,
+  n=>`Keren sekali${n}! Kamu bisa! 💪`
+];
+const MOTIVASI=[
+  n=>`Tidak apa-apa${n}, ayo coba lagi! Kamu pasti bisa 💪`,
+  n=>`Hampir benar! Belajar itu pelan-pelan, semangat${n}!`,
+  n=>`Salah itu tanda kita sedang belajar. Coba lagi ya${n}! 😊`,
+  n=>`Jangan menyerah${n}! Kamu sudah berusaha dengan baik.`,
+  n=>`Semangat${n}! Setiap hari kita makin pintar. 🌈`
+];
+const MOTIVASI_AKHIR=[
+  n=>`Tidak apa-apa${n}. Ini jawabannya, yuk kita ingat bersama. Lain kali pasti bisa! 💪`,
+  n=>`Semangat${n}! Sekarang kamu tahu jawabannya. Kamu hebat sudah mencoba! 🌟`
+];
+function fbHTML(ok,txt,extra){
+  return `<div class="msg ${ok?'ok':'no'}">${owl()}<span>${txt}</span></div>${extra||''}`;
+}
+
+/* =================== NAVIGASI =================== */
+const LABEL=[['🏠','Pembuka'],['🎯','Tujuan'],['📖','Materi'],['🎮','Main'],['⭐','Kuis'],['💬','Refleksi']];
+const stepsEl=$('#steps');
+LABEL.forEach((l,i)=>{const b=document.createElement('button');b.innerHTML=`${l[0]} ${l[1]}`;b.onclick=()=>go(i+1);stepsEl.appendChild(b)});
+function go(n){
+  S.cur=n;
+  $$('.scene').forEach((s,i)=>s.classList.toggle('active',i===n-1));
+  $$('#steps button').forEach((b,i)=>{b.classList.toggle('on',i===n-1);b.classList.toggle('done',i<n-1)});
+  const on=$('#steps button.on');if(on&&on.scrollIntoView)on.scrollIntoView({inline:'center',block:'nearest'});
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(n===2)$('#goalSay').textContent=`Halo${nm()}! Ini yang akan kamu capai hari ini. Semangat!`;
+  if(n===3)renderCard();
+  if(n===4){$('#hubView').hidden=false;$('#gameView').hidden=true;renderHub()}
+  if(n===5)renderQuiz();
+  if(n===6)renderResult();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
+['iName','iSchool','iTeacher'].forEach(id=>$('#'+id).addEventListener('input',e=>{
+  S[id==='iName'?'name':id==='iSchool'?'school':'teacher']=e.target.value.trim()}));
+
+/* =================== 3. MATERI =================== */
+function letterBtn(l){
+  const b=document.createElement('button');
+  b.className='letter'+(l.dots?' dot':'');
+  b.innerHTML=`<span class="ar">${l.ch}</span>`;
+  b.setAttribute('aria-label',`Huruf ${l.name}`);
+  b.onclick=()=>{
+    b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+    $('#mHint').innerHTML=`<span class="ar">${l.ch}</span> dibaca <b>“${esc(l.name)}”</b> · ${desc(l)}${l.join?'':' · tidak bisa disambung'}`;
+    tone(true);
+  };
+  return b;
+}
+const grid=(arr)=>{const g=document.createElement('div');g.className='lgrid';arr.forEach(l=>g.appendChild(letterBtn(l)));return g};
+const pill=(n,y)=>`<span class="dots-pill ${y?'y':''}">${'<i></i>'.repeat(n)}</span>`;
+function groupBox(title,badge,arr){
+  const d=document.createElement('div');d.className='group';
+  d.innerHTML=`<h3>${title}${badge?`<span class="badge">${badge}</span>`:''}</h3>`;
+  d.appendChild(grid(arr));return d;
+}
+const CARDS=[
+ {say:'Hai! Huruf hijaiyah itu ada <b>28</b> buah. Ada yang punya titik, ada juga yang tidak. Sentuh hurufnya, ya!',
+  render(el){
+    const g=document.createElement('div');g.className='group';
+    g.innerHTML='<h3>🔤 28 Huruf Hijaiyah <span class="badge">dibaca dari kanan ke kiri</span></h3>';
+    g.appendChild(grid(L));el.appendChild(g);
+  }},
+ {say:'Lihat warnanya! <b>Kuning</b> = huruf <b>tidak bertitik</b>. <b>Biru</b> = huruf <b>bertitik</b>.',
+  render(el){
+    el.appendChild(groupBox('🟡 Huruf Tidak Bertitik','13 huruf',L.filter(l=>!l.dots)));
+    el.appendChild(groupBox('🔵 Huruf Bertitik','15 huruf',L.filter(l=>l.dots)));
+  }},
+ {say:'Huruf bertitik punya <b>1, 2, atau 3 titik</b>. Titiknya ada yang di <b>atas</b>, ada yang di <b>bawah</b>.',
+  render(el){
+    const up=document.createElement('div');up.className='group';
+    up.innerHTML='<h3>⬆️ Titik di Atas</h3>';
+    [[1,'Satu titik'],[2,'Dua titik'],[3,'Tiga titik']].forEach(([n,t])=>{
+      up.insertAdjacentHTML('beforeend',`<div class="sub">${pill(n)} ${t}</div>`);
+      up.appendChild(grid(L.filter(l=>l.dots===n&&l.pos==='atas')));
+    });
+    const dn=document.createElement('div');dn.className='group';
+    dn.innerHTML='<h3>⬇️ Titik di Bawah</h3>';
+    [[1,'Satu titik'],[2,'Dua titik']].forEach(([n,t])=>{
+      dn.insertAdjacentHTML('beforeend',`<div class="sub">${pill(n,1)} ${t}</div>`);
+      dn.appendChild(grid(L.filter(l=>l.dots===n&&l.pos==='bawah')));
+    });
+    el.appendChild(up);el.appendChild(dn);
+  }},
+ {say:'Ada <b>6 huruf pemalu</b> 🙈. Mereka tidak mau disambung dengan huruf sesudahnya. Huruf lainnya suka bergandengan tangan!',
+  render(el){
+    el.appendChild(groupBox('✂️ Tidak Bisa Disambung','6 huruf',L.filter(l=>!l.join)));
+    el.appendChild(groupBox('🔗 Bisa Disambung','22 huruf',L.filter(l=>l.join)));
+  }}
+];
+function renderCard(){
+  const c=CARDS[S.card];
+  $('#mSay').innerHTML=c.say;
+  const body=$('#mBody');body.innerHTML='';c.render(body);
+  $('#mHint').innerHTML='👆 Sentuh sebuah huruf untuk mengetahui namanya!';
+  const dd=$('#mDots');dd.innerHTML='';
+  CARDS.forEach((_,i)=>{const b=document.createElement('button');b.className=i===S.card?'on':'';b.setAttribute('aria-label','Kartu '+(i+1));b.onclick=()=>{S.card=i;renderCard()};dd.appendChild(b)});
+  const last=S.card===CARDS.length-1;
+  $('#mPrev').textContent=S.card?'⬅ Sebelumnya':'⬅ Tujuan';
+  $('#mNext').textContent=last?'Ayo Bermain! 🎮':'Lanjut ➜';
+}
+$('#mPrev').onclick=()=>{if(S.card){S.card--;renderCard();window.scrollTo({top:0,behavior:'smooth'})}else go(2)};
+$('#mNext').onclick=()=>{if(S.card<CARDS.length-1){S.card++;renderCard();window.scrollTo({top:0,behavior:'smooth'})}else go(4)};
+
+/* =================== 4. AKTIVITAS (PERMAINAN) =================== */
+const dotsIcon=n=>n?'●'.repeat(n):'○';
+const GAMES={
+  bt:{icon:'🧺',name:'Keranjang Titik',info:'Letakkan huruf ke keranjang yang benar.',
+      ask:'Huruf ini bertitik atau tidak bertitik?',
+      opts:[{t:'Bertitik',i:'● ●'},{t:'Tidak bertitik',i:'○'}],
+      make(){return shuffle([...pick(SAFE.filter(l=>l.dots),4),...pick(SAFE.filter(l=>!l.dots),4)]).map(l=>({l,a:l.dots?0:1,why:`${l.name}: ${desc(l)}.`}))}},
+  dots:{icon:'🔢',name:'Hitung Titik',info:'Ada berapa titik di huruf ini?',
+      ask:'Ada berapa titik pada huruf ini?',
+      opts:[{t:'Tanpa titik',i:'○'},{t:'1 titik',i:'●'},{t:'2 titik',i:'●●'},{t:'3 titik',i:'●●●'}],
+      make(){const g=n=>SAFE.filter(l=>l.dots===n);
+        return shuffle([...pick(g(0),1),...pick(g(1),3),...pick(g(2),2),...pick(g(3),2)]).map(l=>({l,a:l.dots,why:`${l.name}: ${desc(l)}.`}))}},
+  pos:{icon:'↕️',name:'Atas atau Bawah?',info:'Titiknya ada di atas atau di bawah?',
+      ask:'Titik huruf ini ada di atas atau di bawah?',
+      opts:[{t:'Titik di atas',i:'▲'},{t:'Titik di bawah',i:'▼'}],
+      make(){const b=SAFE.filter(l=>l.pos==='bawah'),a=SAFE.filter(l=>l.pos==='atas');
+        return shuffle([...b,...pick(a,3)]).map(l=>({l,a:l.pos==='atas'?0:1,why:`${l.name}: ${desc(l)}.`}))}},
+  join:{icon:'🔗',name:'Sambung atau Tidak?',info:'Huruf mana yang malu bersambung?',
+      ask:'Bisakah huruf ini disambung dengan huruf sesudahnya?',
+      opts:[{t:'Bisa disambung',i:'🔗'},{t:'Tidak bisa disambung',i:'✂️'}],
+      make(){return shuffle([...pick(SAFE.filter(l=>!l.join),3),...pick(SAFE.filter(l=>l.join),3)]).map(l=>({l,a:l.join?0:1,why:`${l.name} ${l.join?'bisa':'tidak bisa'} disambung.`}))}}
+};
+function renderHub(){
+  const h=$('#hub');h.innerHTML='';
+  Object.keys(GAMES).forEach(k=>{
+    const g=GAMES[k],s=S.games[k]||0;
+    const b=document.createElement('button');b.className='gcard';
+    b.innerHTML=`<span class="big">${g.icon}</span><b>${g.name}</b><span>${g.info}</span><span class="st" aria-label="${s} bintang">${s?'⭐'.repeat(s)+'☆'.repeat(3-s):'☆☆☆'}</span>`;
+    b.onclick=()=>openGame(k);h.appendChild(b);
+  });
+}
+function openGame(k){
+  const g=GAMES[k],items=g.make();let i=0,first=0,tries=0,locked=false;
+  const gv=$('#gameView');$('#hubView').hidden=true;gv.hidden=false;window.scrollTo({top:0});
+  function show(){
+    if(i>=items.length)return finish();
+    const it=items[i];tries=0;locked=false;
+    gv.innerHTML=`
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">${g.icon} ${g.name}</h2><button class="btn g" id="gBack" style="padding:4px 18px;min-height:40px">⬅ Pilih permainan</button></div>
+      <div class="pbar"><i style="width:${i/items.length*100}%"></i></div>
+      <div class="stage">
+        <div class="qtext" style="font-size:20px">${g.ask}</div>
+        <div class="bigletter" id="gL"><span class="ar">${it.l.ch}</span></div>
+        <div class="opts" id="gO"></div>
+        <div class="fb" id="gF"></div>
+        <div class="note">Soal ${i+1} dari ${items.length}</div>
+      </div>`;
+    $('#gBack').onclick=()=>{$('#hubView').hidden=false;gv.hidden=true;renderHub()};
+    const o=$('#gO');
+    g.opts.forEach((op,idx)=>{
+      const b=document.createElement('button');b.className='opt';
+      b.innerHTML=`<small>${op.i}</small>${op.t}`;
+      b.onclick=()=>answer(idx,b);o.appendChild(b);
+    });
+  }
+  function answer(idx,btn){
+    if(locked)return;
+    const it=items[i],L1=$('#gL'),F=$('#gF');
+    if(idx===it.a){
+      locked=true;if(tries===0)first++;
+      tone(true);burst(L1);
+      F.innerHTML=fbHTML(true,rnd(PUJI)(nm()),`<div class="why">${esc(it.why)}</div>`);
+      L1.classList.add('hop');
+      i++;setTimeout(show,1700);
+    }else{
+      tries++;tone(false);
+      L1.classList.remove('shake');void L1.offsetWidth;L1.classList.add('shake');
+      btn.disabled=true;btn.style.opacity=.4;
+      F.innerHTML=fbHTML(false,rnd(MOTIVASI)(nm()));
+      if(tries>=2){const ob=$$('.opt',$('#gO'))[it.a];ob.classList.add('pulse');}
+    }
+  }
+  function finish(){
+    const n=items.length,st=first>=n-1?3:first>=Math.ceil(n*.6)?2:1;
+    S.games[k]=Math.max(S.games[k]||0,st);
+    tone(true);
+    gv.innerHTML=`<div class="stage"><h2>${g.icon} Selesai!</h2>
+      <div class="stars-big">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</div>
+      <p style="font-size:21px;font-weight:700">${st===3?`Masya Allah, luar biasa${nm()}! Kamu hebat sekali!`:st===2?`Bagus sekali${nm()}! Sedikit lagi kamu dapat tiga bintang!`:`Terima kasih sudah berusaha${nm()}! Ayo coba lagi supaya bintangmu bertambah. Semangat!`}</p>
+      <p>Benar di percobaan pertama: <b>${first}</b> dari <b>${n}</b></p>
+      <div class="row center"><button class="btn g" id="gAgain">🔁 Main lagi</button><button class="btn y" id="gHub">🎮 Permainan lain</button></div></div>`;
+    burst($('.stars-big',gv));
+    $('#gAgain').onclick=()=>openGame(k);
+    $('#gHub').onclick=()=>{$('#hubView').hidden=false;gv.hidden=true;renderHub()};
+  }
+  show();
+}
+
+/* =================== 5. KUIS (20 PG · 10 ISIAN · 5 URAIAN) =================== */
+const pg=(q,a,w1,w2,big,why)=>({type:'pg',q,o:[a,w1,w2],big,why});
+const QUIZ=[
+ // ---- Bagian A: Pilihan ganda (20) ----
+ pg('Huruf ini termasuk huruf apa?','Bertitik satu','Tidak bertitik','Bertitik tiga','ب','ب (Ba) punya satu titik di bawah.'),
+ pg('Huruf ini termasuk huruf apa?','Tidak bertitik','Bertitik satu','Bertitik dua','ا','ا (Alif) tidak punya titik.'),
+ pg('Huruf mana yang tidak bertitik?','ح','ب','ت',null,'ح (Ha) tidak punya titik.'),
+ pg('Huruf mana yang bertitik?','ن','م','ل',null,'ن (Nun) punya satu titik di atas.'),
+ pg('Titik huruf ini ada berapa dan di mana?','Dua di atas','Dua di bawah','Satu di atas','ت','ت (Ta) punya dua titik di atas.'),
+ pg('Titik huruf ini ada berapa dan di mana?','Tiga di atas','Tiga di bawah','Satu di atas','ث','ث (Tsa) punya tiga titik di atas.'),
+ pg('Titik huruf ini ada berapa dan di mana?','Satu di bawah','Satu di atas','Dua di bawah','ب','ب (Ba) punya satu titik di bawah.'),
+ pg('Titik huruf ini ada berapa dan di mana?','Dua di bawah','Dua di atas','Tiga di bawah','ي','ي (Ya) punya dua titik di bawah.'),
+ pg('Huruf mana yang titiknya ada di bawah?','ج','ن','ف',null,'ج (Jim) punya satu titik di bawah.'),
+ pg('Huruf mana yang punya tiga titik?','ش','ق','خ',null,'ش (Syin) punya tiga titik di atas.'),
+ pg('Huruf mana yang punya dua titik di atas?','ق','ي','ب',null,'ق (Qaf) punya dua titik di atas.'),
+ pg('Huruf mana yang tidak bertitik?','د','ذ','ز',null,'د (Dal) tidak bertitik. ذ dan ز bertitik satu di atas.'),
+ pg('Titik huruf ini ada berapa dan di mana?','Satu di atas','Satu di bawah','Dua di atas','ن','ن (Nun) punya satu titik di atas.'),
+ pg('Huruf mana yang tidak bisa disambung dengan huruf sesudahnya?','ر','ب','م',null,'ر (Ra) termasuk 6 huruf yang tidak bisa disambung ke huruf sesudahnya.'),
+ pg('Huruf mana yang bisa disambung dengan huruf sesudahnya?','س','و','ا',null,'س (Sin) bisa disambung. و dan ا tidak bisa.'),
+ pg('Ada berapa jumlah huruf hijaiyah?','28','25','30',null,'Huruf hijaiyah ada 28.'),
+ pg('Huruf ini dibaca …','Tsa','Ta','Ba','ث','ث dibaca “Tsa”.'),
+ pg('Huruf ini mirip ح. Apa bedanya?','Ada satu titik di bawah','Tidak ada titik','Ada dua titik di atas','ج','ج (Jim) punya satu titik di bawah, sedangkan ح tidak bertitik.'),
+ pg('Huruf ini termasuk kelompok …','Tidak bertitik','Bertitik satu','Bertitik tiga','ص','ص (Shad) tidak bertitik.'),
+ pg('Huruf ini termasuk kelompok …','Satu titik di atas','Tidak bertitik','Dua titik di bawah','ض','ض (Dhad) punya satu titik di atas.'),
+ // ---- Bagian B: Isian (10) ----
+ {type:'is',q:'Huruf ت punya ____ titik.',chips:['satu','dua','tiga'],ok:['dua','2'],show:'dua',why:'ت (Ta) punya dua titik di atas.'},
+ {type:'is',q:'Huruf ث punya ____ titik.',chips:['satu','dua','tiga'],ok:['tiga','3'],show:'tiga',why:'ث (Tsa) punya tiga titik di atas.'},
+ {type:'is',q:'Titik huruf ي ada di ____ .',chips:['atas','bawah'],ok:['bawah'],show:'bawah',why:'ي (Ya) punya dua titik di bawah.'},
+ {type:'is',q:'Titik huruf ن ada di ____ .',chips:['atas','bawah'],ok:['atas'],show:'atas',why:'ن (Nun) punya satu titik di atas.'},
+ {type:'is',q:'Huruf ا termasuk huruf ____ .',chips:['bertitik','tidak bertitik'],ok:['tidak bertitik','tanpa titik','tak bertitik'],show:'tidak bertitik',why:'ا (Alif) tidak punya titik.'},
+ {type:'is',q:'Huruf ب termasuk huruf ____ .',chips:['bertitik','tidak bertitik'],ok:['bertitik'],show:'bertitik',why:'ب (Ba) punya satu titik di bawah.'},
+ {type:'is',q:'Jumlah huruf hijaiyah ada ____ .',chips:['25','28','30'],ok:['28','dua puluh delapan'],show:'28',why:'Huruf hijaiyah ada 28.'},
+ {type:'is',q:'Huruf ش punya ____ titik di atas.',chips:['satu','dua','tiga'],ok:['tiga','3'],show:'tiga',why:'ش (Syin) punya tiga titik di atas.'},
+ {type:'is',q:'Huruf ر tidak bisa ____ dengan huruf sesudahnya.',chips:['disambung','dipisah','dihapus'],ok:['disambung','sambung','bersambung'],show:'disambung',why:'ر (Ra) tidak bisa disambung ke huruf sesudahnya.'},
+ {type:'is',q:'Huruf ج dibaca ____ .',chips:['Jim','Ha','Kha'],ok:['jim'],show:'Jim',why:'ج dibaca “Jim”.'},
+ // ---- Bagian C: Uraian (5) ----
+ {type:'ur',q:'Sebutkan 3 huruf hijaiyah yang tidak bertitik! (boleh tulis namanya atau hurufnya)',min:3,
+  g:[['alif','ا'],['ha','ح','ه'],['dal','د'],['ra','ر'],['sin','س'],['shad','sad','ص'],['tha','tho','ط'],['ain','ع'],['kaf','ك'],['lam','ل'],['mim','م'],['wau','waw','و']],
+  model:'Contoh: Alif (ا), Dal (د), Ra (ر). Boleh juga Ha, Sin, Shad, Tha, ‘Ain, Kaf, Lam, Mim, Wau.'},
+ {type:'ur',q:'Sebutkan 3 huruf hijaiyah yang bertitik! (boleh tulis namanya atau hurufnya)',min:3,
+  g:[['ba','ب'],['ta','ت'],['tsa','sa','ث'],['jim','ج'],['kha','خ'],['dzal','zal','ذ'],['zai','ز'],['syin','ش'],['dhad','dad','ض'],['zha','dza','ظ'],['ghain','gain','غ'],['fa','ف'],['qaf','ق'],['nun','ن'],['ya','ي']],
+  model:'Contoh: Ba (ب), Ta (ت), Nun (ن). Boleh juga Tsa, Jim, Kha, Dzal, Zai, Syin, Dhad, Zha, Ghain, Fa, Qaf, Ya.'},
+ {type:'ur',q:'Ceritakan perbedaan huruf ب dan ت!',min:4,
+  g:[['ba','ب'],['ta','ت'],['satu','1'],['dua','2'],['bawah'],['atas']],
+  model:'Huruf ب (Ba) punya satu titik di bawah. Huruf ت (Ta) punya dua titik di atas.'},
+ {type:'ur',q:'Sebutkan 3 huruf yang tidak bisa disambung dengan huruf sesudahnya!',min:3,
+  g:[['alif','ا'],['dal','د'],['dzal','zal','ذ'],['ra','ر'],['zai','zay','ز'],['wau','waw','و']],
+  model:'Ada 6 huruf: Alif (ا), Dal (د), Dzal (ذ), Ra (ر), Zai (ز), dan Wau (و).'},
+ {type:'ur',q:'Bagaimana caramu membedakan huruf ج, ح, dan خ?',min:3,
+  g:[['tidak','tanpa','polos','kosong'],['bawah'],['atas']],
+  model:'ج (Jim) punya satu titik di bawah. ح (Ha) tidak punya titik. خ (Kha) punya satu titik di atas.'}
+];
+const SEC=[['A','Pilihan Ganda',0,20],['B','Isian',20,30],['C','Uraian',30,35]];
+const PTS={pg:2,is:3,ur:6};
+const secOf=i=>SEC.find(s=>i>=s[2]&&i<s[3]);
+const score=()=>S.res.reduce((a,r)=>a+(r?r.pts:0),0);
+const stars=()=>S.res.filter(r=>r&&r.ok).length;
+const norm=s=>s.toLowerCase().replace(/[.!?,]/g,'').replace(/\s+/g,' ').trim();
+
+function renderQuiz(){
+  const R=$('#quizRoot');
+  if(S.qi===-1){
+    R.innerHTML=`<h2>⭐ Ayo Kerjakan Kuis!</h2>
+      <div class="guide"><svg><use href="#owl"/></svg><div class="bubble">Kamu sudah belajar dengan baik${nm()}! Sekarang waktunya menunjukkan kemampuanmu. Kalau salah, tidak apa-apa. Kamu boleh mencoba lagi!</div></div>
+      <div class="hub">
+        <div class="gcard"><span class="big">🔘</span><b>Bagian A · 20 soal</b><span>Pilihan ganda: pilih jawaban yang benar.</span></div>
+        <div class="gcard"><span class="big">✏️</span><b>Bagian B · 10 soal</b><span>Isian: lengkapi kalimat yang kosong.</span></div>
+        <div class="gcard"><span class="big">📝</span><b>Bagian C · 5 soal</b><span>Uraian: tulis jawabanmu sendiri.</span></div>
+      </div>
+      <div class="nav"><button class="btn g" data-go="4">⬅ Bermain lagi</button><button class="btn y" id="qStart">Mulai Kuis 🚀</button></div>`;
+    $('#qStart').onclick=()=>{S.qi=0;S.res=[];renderQuiz();window.scrollTo({top:0})};
+    return;
+  }
+  if(S.qi>=QUIZ.length){
+    R.innerHTML=`<div class="card center"><h2>🎉 Kuis selesai!</h2><p>Hebat${nm()}! Ayo lihat hasil dan ceritakan perasaanmu.</p><button class="btn y" data-go="6">Lihat Hasil ➜</button></div>`;return;
+  }
+  const q=QUIZ[S.qi],sc=secOf(S.qi),num=S.qi-sc[2]+1,tot=sc[3]-sc[2];
+  R.innerHTML=`
+    <div class="qhead"><span class="qpart">Bagian ${sc[0]} · ${sc[1]}</span><span class="qscore">⭐ ${stars()}</span></div>
+    <div class="pbar"><i style="width:${S.qi/QUIZ.length*100}%"></i></div>
+    <div class="stage"><div id="qBody"></div><div class="fb" id="qF"></div>
+      <div id="qNext" class="row center" style="margin-top:10px"></div>
+      <div class="note">Soal ${num} dari ${tot} (soal ke-${S.qi+1} dari ${QUIZ.length})</div></div>`;
+  const body=$('#qBody');
+  if(q.type==='pg')qPG(q,body);else if(q.type==='is')qIS(q,body);else qUR(q,body);
+}
+function nextBtn(){
+  const last=S.qi===QUIZ.length-1;
+  const wrap=$('#qNext');
+  wrap.innerHTML=`<button class="btn y" id="qGo">${last?'Selesai 🎉':'Soal berikutnya ➜'}</button>`;
+  $('#qGo').onclick=()=>{S.qi++;if(S.qi>=QUIZ.length){go(6)}else{renderQuiz();window.scrollTo({top:0,behavior:'smooth'})}};
+  $('#qGo').focus({preventScroll:true});
+}
+function record(pts,ok){S.res[S.qi]={pts,ok}}
+function updScore(){const e=$('.qscore');if(e)e.textContent='⭐ '+stars()}
+
+function qPG(q,body){
+  let tries=0,locked=false;
+  body.innerHTML=`<div class="qtext">${fmt(q.q)}</div>${q.big?`<div class="bigletter"><span class="ar">${q.big}</span></div>`:''}<div class="qopts" id="qo"></div>`;
+  const o=$('#qo',body),F=$('#qF');
+  shuffle(q.o.map((t,i)=>({t,i}))).forEach(op=>{
+    const b=document.createElement('button');b.className='q-opt';
+    b.innerHTML=/^[؀-ۿ]+$/.test(op.t)?`<span class="ar">${op.t}</span>`:esc(op.t);
+    b.dataset.i=op.i;
+    b.onclick=()=>{
+      if(locked)return;
+      if(op.i===0){
+        locked=true;b.classList.add('right');
+        const pts=tries===0?2:1;record(pts,true);updScore();
+        tone(true);burst(b);
+        F.innerHTML=fbHTML(true,rnd(PUJI)(nm()),`<div class="why">💡 ${fmt(q.why)}</div>`);
+        $$('.q-opt',o).forEach(x=>x.disabled=true);nextBtn();
+      }else{
+        tries++;tone(false);b.classList.add('wrong');b.disabled=true;
+        b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
+        if(tries>=2){
+          locked=true;record(0,false);
+          $$('.q-opt',o).forEach(x=>{x.disabled=true;if(x.dataset.i==='0')x.classList.add('right')});
+          F.innerHTML=fbHTML(false,rnd(MOTIVASI_AKHIR)(nm()),`<div class="why">💡 ${fmt(q.why)}</div>`);nextBtn();
+        }else F.innerHTML=fbHTML(false,rnd(MOTIVASI)(nm()));
+      }
+    };
+    o.appendChild(b);
+  });
+}
+
+function qIS(q,body){
+  let tries=0,locked=false;
+  const parts=q.q.split('____');
+  body.innerHTML=`<div class="qtext">${fmt(parts[0])}<span style="border-bottom:4px dashed var(--blue);display:inline-block;min-width:90px">&nbsp;</span>${fmt(parts[1]||'')}</div>
+    <div class="note" style="margin:0 0 6px">Sentuh pilihan di bawah atau ketik jawabanmu</div>
+    <div class="chips" id="ch"></div>
+    <div class="fillbox"><input id="fi" autocomplete="off" autocapitalize="off" placeholder="Tulis jawabanmu…" aria-label="Jawaban"><button class="btn" id="fc">Periksa ✔</button></div>`;
+  const inp=$('#fi'),F=$('#qF');
+  q.chips.forEach(c=>{const b=document.createElement('button');b.className='chip';b.textContent=c;b.onclick=()=>{if(!locked){inp.value=c;inp.focus()}};$('#ch').appendChild(b)});
+  const check=()=>{
+    if(locked)return;
+    const v=norm(inp.value);
+    if(!v){F.innerHTML=fbHTML(false,`Tulis atau pilih jawabanmu dulu ya${nm()} 😊`);return}
+    if(q.ok.includes(v)){
+      locked=true;const pts=tries===0?3:2;record(pts,true);updScore();
+      tone(true);burst($('#fc'));
+      inp.disabled=true;$('#fc').disabled=true;
+      F.innerHTML=fbHTML(true,rnd(PUJI)(nm()),`<div class="why">💡 ${fmt(q.why)}</div>`);nextBtn();
+    }else{
+      tries++;tone(false);
+      inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');
+      if(tries>=2){
+        locked=true;record(0,false);inp.disabled=true;$('#fc').disabled=true;
+        F.innerHTML=fbHTML(false,rnd(MOTIVASI_AKHIR)(nm()),`<div class="why">Jawaban yang benar: <b>${esc(q.show)}</b><br>💡 ${fmt(q.why)}</div>`);nextBtn();
+      }else F.innerHTML=fbHTML(false,rnd(MOTIVASI)(nm()),`<div class="why">Petunjuk: pilih salah satu kata di atas, lalu periksa lagi.</div>`);
+    }
+  };
+  $('#fc').onclick=check;
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+}
+
+function toks(s){
+  s=s.toLowerCase().replace(/['’`‘]/g,'');
+  const t=s.split(/[^a-z0-9؀-ۿ]+/).filter(Boolean);
+  const ar=[...s].filter(c=>/[؀-ۿ]/.test(c));
+  return new Set([...t,...ar]);
+}
+function qUR(q,body){
+  body.innerHTML=`<div class="qtext">${fmt(q.q)}</div>
+    <textarea class="essay" id="ea" placeholder="Tulis jawabanmu di sini…" aria-label="Jawaban uraian"></textarea>
+    <div class="note">Tidak bisa mengetik huruf Arab? Sentuh huruf di bawah ini:</div>
+    <div class="keypad" id="kp"></div>
+    <div class="row center"><button class="btn" id="ec">Kirim Jawaban ✔</button></div>`;
+  const ta=$('#ea'),F=$('#qF');
+  L.forEach(l=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<span class="ar">${l.ch}</span>`;b.setAttribute('aria-label',l.name);b.onclick=()=>{if(!ta.disabled){ta.value+=l.ch;ta.focus()}};$('#kp').appendChild(b)});
+  const bs=document.createElement('button');bs.className='bs';bs.textContent='⌫ Hapus';bs.onclick=()=>{if(!ta.disabled){ta.value=ta.value.slice(0,-1);ta.focus()}};$('#kp').appendChild(bs);
+  $('#ec').onclick=()=>{
+    const v=ta.value.trim();
+    if(!v){F.innerHTML=fbHTML(false,`Tulis jawabanmu dulu ya${nm()}. Tidak apa-apa kalau belum sempurna! 😊`);return}
+    const T=toks(v);
+    const hits=q.g.filter(grp=>grp.some(a=>T.has(a))).length;
+    const ratio=Math.min(1,hits/q.min),pts=Math.round(PTS.ur*ratio),ok=ratio>=.99;
+    record(pts,ok);updScore();ta.disabled=true;$('#ec').disabled=true;
+    const model=`<div class="modelans"><b>Contoh jawaban:</b> ${fmt(q.model)}<div class="note" style="text-align:left;margin-top:6px">Nilai otomatis: ${pts} dari ${PTS.ur} (guru boleh menilai ulang).</div></div>`;
+    if(ok){tone(true);burst($('#ec'));F.innerHTML=fbHTML(true,rnd(PUJI)(nm()),model)}
+    else{tone(false);F.innerHTML=fbHTML(false,rnd(MOTIVASI_AKHIR)(nm()),model)}
+    nextBtn();
+  };
+}
+
+/* =================== 6. UMPAN BALIK & REFLEKSI =================== */
+function renderResult(){
+  const R=$('#resultRoot');
+  if(S.qi<QUIZ.length){
+    R.innerHTML=`<div class="card center"><div class="guide" style="justify-content:center"><svg><use href="#owl"/></svg><div class="bubble">Kerjakan kuis dulu ya${nm()}, setelah itu kita lihat bintangmu!</div></div><button class="btn y" data-go="5">Ke Kuis ➜</button></div>`;return;
+  }
+  const tot=score(),secs=SEC.map(s=>{
+    let p=0,m=0;for(let i=s[2];i<s[3];i++){p+=S.res[i]?S.res[i].pts:0;m+=PTS[QUIZ[i].type]}return{n:s[1],p,m};
+  });
+  const st=tot>=85?5:tot>=70?4:tot>=55?3:tot>=40?2:1;
+  const msg=tot>=85?`Masya Allah, luar biasa${nm()}! Kamu sudah sangat paham mengelompokkan huruf hijaiyah. Pertahankan, ya!`
+    :tot>=70?`Hebat${nm()}! Kamu sudah paham sebagian besar. Sedikit lagi kamu jadi juara!`
+    :tot>=55?`Bagus${nm()}! Kamu sudah berusaha dengan baik. Yuk belajar sedikit lagi, kamu pasti bisa!`
+    :`Terima kasih sudah berusaha${nm()}! Belajar itu butuh waktu. Ayo kita ulang pelan-pelan, Si Hija akan menemanimu. Semangat! 💪`;
+  R.innerHTML=`
+    <h2>💬 Hasil & Refleksi</h2>
+    <div class="card center">
+      <div class="score-ring" style="--p:${tot}"><div><span>${tot}</span><small>dari 100</small></div></div>
+      <div class="stars-big" style="margin-top:8px">${'⭐'.repeat(st)}${'☆'.repeat(5-st)}</div>
+      <div class="guide" style="justify-content:center;text-align:left"><svg><use href="#owl"/></svg><div class="bubble" style="flex:0 1 560px">${esc(msg)}</div></div>
+      <div class="parts">${secs.map(s=>`<div class="pr"><span>${s.n}</span><div class="pbar"><i style="width:${s.p/s.m*100}%"></i></div><span>${s.p}/${s.m}</span></div>`).join('')}</div>
+      <p class="note">${S.name?`Nama: <b>${esc(S.name)}</b>`:''}${S.school?` · Sekolah: ${esc(S.school)}`:''}${S.teacher?` · Guru: ${esc(S.teacher)}`:''}</p>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>🪞 Ayo Renungkan!</h3>
+      <p><b>1. Bagaimana perasaanmu setelah belajar hari ini?</b></p>
+      <div class="emo" id="emo">
+        <button data-e="paham"><span>😄</span>Aku paham!</button>
+        <button data-e="lumayan"><span>🙂</span>Lumayan paham</button>
+        <button data-e="belum"><span>🤔</span>Aku mau belajar lagi</button>
+      </div>
+      <div class="fb" id="emoFb" style="min-height:10px"></div>
+      <p style="margin-top:10px"><b>2. Centang yang sudah bisa kamu lakukan:</b></p>
+      <div class="checks" id="chk">
+        <label><input type="checkbox"> Aku bisa membedakan huruf bertitik dan tidak bertitik.</label>
+        <label><input type="checkbox"> Aku bisa menyebut jumlah titik dan letaknya.</label>
+        <label><input type="checkbox"> Aku tahu huruf yang tidak bisa disambung.</label>
+      </div>
+      <p><b>3. Huruf hijaiyah favoritku:</b></p>
+      <div class="keypad" id="fav" style="direction:rtl"></div>
+      <p style="margin-top:10px"><b>4. Aku ingin belajar lagi tentang…</b></p>
+      <textarea class="reflect-text" id="more" placeholder="Boleh ditulis atau diceritakan ke gurumu"></textarea>
+      <div class="fb" id="thx"></div>
+    </div>
+
+    <div class="nav">
+      <button class="btn g" id="rAgain">🔁 Ulangi Kuis</button>
+      <button class="btn y" id="rHome">🏠 Kembali ke Awal</button>
+    </div>
+    ${teacherHTML()}`;
+  // refleksi
+  $$('#emo button').forEach(b=>{
+    if(S.emo===b.dataset.e)b.classList.add('on');
+    b.onclick=()=>{
+      S.emo=b.dataset.e;$$('#emo button').forEach(x=>x.classList.toggle('on',x===b));
+      const t={paham:`Alhamdulillah${nm()}! Kamu hebat. Ajari temanmu juga, ya! 🌟`,lumayan:`Bagus sekali${nm()}! Dengan latihan sedikit lagi kamu pasti makin paham. 💪`,belum:`Tidak apa-apa${nm()}. Semua anak belajar dengan caranya sendiri. Ayo main lagi bersama Si Hija! 🌈`}[S.emo];
+      $('#emoFb').innerHTML=fbHTML(S.emo!=='belum',t);tone(S.emo!=='belum');
+    };
+  });
+  $$('#chk input').forEach((c,i)=>{c.checked=S.checks[i];c.onchange=()=>{S.checks[i]=c.checked;if(c.checked){tone(true);burst(c)}}});
+  L.forEach(l=>{const b=document.createElement('button');b.innerHTML=`<span class="ar">${l.ch}</span>`;b.setAttribute('aria-label',l.name);
+    if(S.fav===l.ch)b.style.background='var(--yellow)';
+    b.onclick=()=>{S.fav=l.ch;$$('#fav button').forEach(x=>x.style.background='');b.style.background='var(--yellow)';
+      $('#thx').innerHTML=fbHTML(true,`Pilihan yang bagus${nm()}! Huruf favoritmu: ${l.name} (${l.ch}). Alhamdulillah, terus semangat belajar! 💛`);burst(b);tone(true)};
+    $('#fav').appendChild(b)});
+  $('#more').value=S.more;$('#more').oninput=e=>S.more=e.target.value;
+  $('#rAgain').onclick=()=>{S.qi=0;S.res=[];go(5);renderQuiz()};
+  $('#rHome').onclick=()=>go(1);
+  burst($('.stars-big',R));
+}
+function teacherHTML(){
+  const pgRows=QUIZ.map((q,i)=>[q,i]).filter(([q])=>q.type==='pg').map(([q,i])=>`<tr><td>${i+1}</td><td>${fmt(q.q)} ${q.big?`<span class="ar">${q.big}</span>`:''}</td><td>${fmt(q.o[0])}</td></tr>`).join('');
+  const isRows=QUIZ.map((q,i)=>[q,i]).filter(([q])=>q.type==='is').map(([q,i])=>`<tr><td>${i+1}</td><td>${fmt(q.q)}</td><td>${esc(q.ok.join(' / '))}</td></tr>`).join('');
+  const urRows=QUIZ.map((q,i)=>[q,i]).filter(([q])=>q.type==='ur').map(([q,i])=>`<tr><td>${i+1}</td><td>${fmt(q.q)}</td><td>${fmt(q.model)}<br><i>Skor penuh jika menyebut minimal ${q.min} butir kunci.</i></td></tr>`).join('');
+  return `<details class="teacher"><summary>🔒 Untuk Guru: kunci jawaban & penilaian</summary>
+    <p><b>Skor:</b> Pilihan ganda 20 × 2 poin = 40 (percobaan 1 = 2 poin, percobaan 2 = 1 poin). Isian 10 × 3 poin = 30 (percobaan 1 = 3, percobaan 2 = 2). Uraian 5 × 6 poin = 30 (otomatis sesuai butir kunci; guru boleh menilai ulang). Total 100.</p>
+    <h3>A. Pilihan Ganda</h3><table><tr><th>No</th><th>Soal</th><th>Kunci</th></tr>${pgRows}</table>
+    <h3>B. Isian</h3><table><tr><th>No</th><th>Soal</th><th>Jawaban diterima</th></tr>${isRows}</table>
+    <h3>C. Uraian</h3><table><tr><th>No</th><th>Soal</th><th>Contoh jawaban</th></tr>${urRows}</table></details>`;
+}
+
+/* mulai */
+go(1);
+})();
+</script>
+</body>
+</html>
